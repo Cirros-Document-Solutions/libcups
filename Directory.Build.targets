@@ -1,0 +1,6 @@
+<Project>
+  <!-- Release only: keep build-machine paths out of shipped binaries. /PDBALTPATH records the .pdb by file name only. Also covers the pdfio submodule. -->
+  <ItemDefinitionGroup Condition="'$(MSBuildProjectExtension)'=='.vcxproj' and '$(Configuration)'=='Release'">
+    <Link><AdditionalOptions>%(AdditionalOptions) /PDBALTPATH:%_PDB%</AdditionalOptions></Link>
+  </ItemDefinitionGroup>
+</Project>
